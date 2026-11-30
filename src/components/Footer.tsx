@@ -91,14 +91,14 @@ export default async function Footer({ base = "" }: Props) {
             return (
               <li key={link.key}>
                 {link.href ? (
+                  // Every contact, the email too, opens in a new tab.
                   <a
                     href={link.href}
                     className={styles.icon}
                     aria-label={link.label}
                     title={link.label}
-                    {...(link.href.startsWith("http")
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     {icon}
                   </a>
