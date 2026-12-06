@@ -70,20 +70,6 @@
   color: var(--muted);
 }
 
-/* A wide screen: the text runs in two columns, so it stays low and leaves the
-   height to the photos. */
-@media (min-width: 1100px) {
-  .head {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  }
-
-  .description {
-    max-width: none;
-    column-count: 2;
-    column-gap: 36px;
-  }
-}
-
 /* The photos in a row, each at its own proportions and as tall as the screen
    allows. They all share one height unless a wide one would not fit across.
    Keep these numbers in step with lib/imageSizes.ts. */
@@ -406,5 +392,60 @@
     padding: 8px 12px;
     background: rgb(255 255 255 / 0.82);
     pointer-events: auto;
+  }
+}
+
+/* A computer: the name and the text in a column on the left, and the photos
+   beside them at nearly the full height of the window. Keep these numbers in
+   step with lib/imageSizes.ts. */
+@media (min-width: 1100px) and (min-height: 501px) {
+  .dialog[open] {
+    --text: clamp(320px, 29vw, 460px);
+    --gap: 40px;
+    display: grid;
+    grid-template-columns: var(--text) minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .dialog[open] .top {
+    grid-column: 1 / -1;
+  }
+
+  .dialog[open] .head {
+    display: block;
+    grid-column: 1;
+    grid-row: 2;
+    padding: 28px 0 0 var(--margin);
+  }
+
+  .dialog[open] .title {
+    font-size: clamp(2rem, 2.8vw, 3rem);
+    line-height: 1.05;
+  }
+
+  .dialog[open] .description {
+    margin-top: 24px;
+  }
+
+  .dialog[open] .track {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    padding-top: 28px;
+    padding-left: var(--gap);
+    scroll-padding-left: var(--gap);
+  }
+
+  .dialog[open] .slide {
+    height: min(
+      clamp(360px, calc(100dvh - 160px), 960px),
+      calc((100vw - var(--text) - var(--gap) - var(--margin)) / var(--ratio))
+    );
+  }
+
+  .dialog[open] .controls {
+    grid-column: 2;
+    grid-row: 3;
+    padding-left: var(--gap);
   }
 }

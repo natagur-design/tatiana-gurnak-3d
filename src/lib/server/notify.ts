@@ -10,10 +10,6 @@ import type { ContactData } from "@/lib/contactForm";
 const telegramReady = () => Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);
 const emailReady = () => Boolean(process.env.RESEND_API_KEY);
 
-/** The form is shown only when it can deliver (and always while developing). */
-export const contactFormEnabled = () =>
-  telegramReady() || emailReady() || process.env.NODE_ENV === "development";
-
 function compose(data: ContactData, locale: string) {
   return [
     "Новая заявка с сайта",
@@ -61,7 +57,8 @@ const sendEmail = (text: string, data: ContactData) =>
     { Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
   );
 
-/** True when the request reached her by at least one of the two ways. */
+/** True when the request reached her by at least one of the two ways. With no
+ *  keys set it is false, and the visitor is asked to write directly. */
 export async function deliver(data: ContactData, locale: string) {
   const text = compose(data, locale);
   const attempts = [

@@ -2,7 +2,6 @@ import { getTranslations } from "next-intl/server";
 import { contacts } from "@/config/contacts";
 import ContactForm from "./ContactForm";
 import { Link } from "@/i18n/navigation";
-import { contactFormEnabled } from "@/lib/server/notify";
 import styles from "./Footer.module.css";
 
 // Thin-line icons, 24 x 24, drawn with the current text colour.
@@ -46,7 +45,6 @@ type Props = {
 export default async function Footer({ base = "", floatingTop = false }: Props) {
   const t = await getTranslations("footer");
   const nav = await getTranslations("nav");
-  const withForm = contactFormEnabled();
 
   const links = [
     { key: "whatsapp", href: contacts.whatsapp, label: t("whatsapp") },
@@ -69,9 +67,9 @@ export default async function Footer({ base = "", floatingTop = false }: Props) 
 
   return (
     <footer id="contact" className={`${styles.footer} ${floatingTop ? styles.withTop : ""}`}>
-      {/* With the form: heading, invitation and icons on the left, the fields
-          in one column on the right. */}
-      <div className={withForm ? styles.main : undefined}>
+      {/* Heading, invitation and icons on the left, the form's fields in one
+          column on the right. */}
+      <div className={styles.main}>
         <div>
           <h2 className={styles.heading} data-reveal="left">
             {t("heading")}
@@ -124,7 +122,7 @@ export default async function Footer({ base = "", floatingTop = false }: Props) 
           </div>
         </div>
 
-        {withForm ? <ContactForm /> : null}
+        <ContactForm />
       </div>
 
       <div className={styles.bottom}>

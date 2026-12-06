@@ -14,6 +14,10 @@ const SLIDE = "clamp(320px, calc(100vh - 330px), 960px)";
 /** A phone turned sideways: each photo takes the full height of the screen. */
 const LOW = "(orientation: landscape) and (max-height: 500px)";
 
+/** A computer: the text stands to the left and the photos are taller. */
+const DESK = "(min-width: 1100px) and (min-height: 501px)";
+const TALL = "clamp(360px, calc(100vh - 160px), 960px)";
+
 /** A cover in the Projects strip: a 3:4 frame, clamp(190px, 22vw, 320px) wide. */
 export function coverSizes(photo: Photo) {
   const crop = Math.max(1, shape(photo) / (3 / 4));
@@ -25,14 +29,14 @@ export function coverSizes(photo: Photo) {
 export function slideSizes(photo: Photo, first: boolean) {
   const phone = first ? 92 : Math.ceil(46 * Math.max(1, shape(photo)));
   const r = shape(photo).toFixed(3);
-  return `${LOW} min(92vw, calc(100vh * ${r})), (max-width: 700px) ${phone}vw, min(90vw, calc(${SLIDE} * ${r}))`;
+  return `${LOW} min(92vw, calc(100vh * ${r})), ${DESK} min(66vw, calc(${TALL} * ${r})), (max-width: 700px) ${phone}vw, min(90vw, calc(${SLIDE} * ${r}))`;
 }
 
 /** The "next project" card: a 3:2 frame. */
 export function nextSizes(photo: Photo) {
   const phone = Math.ceil(92 * Math.max(1, shape(photo) / 1.5));
   const wide = Math.max(1.5, shape(photo)).toFixed(3);
-  return `${LOW} min(92vw, calc(100vh * ${wide})), (max-width: 700px) ${phone}vw, min(90vw, calc(${SLIDE} * ${wide}))`;
+  return `${LOW} min(92vw, calc(100vh * ${wide})), ${DESK} min(66vw, calc(${TALL} * ${wide})), (max-width: 700px) ${phone}vw, min(90vw, calc(${SLIDE} * ${wide}))`;
 }
 
 /** The full-screen viewer shows the whole photo. */

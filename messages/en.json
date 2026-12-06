@@ -164,8 +164,7 @@
       },
       {
         "heading": "What this website collects",
-        "text": "Nothing. The website has no contact forms, accounts, analytics or advertising tools, and it does not set cookies. I do not collect or store personal data about visitors.",
-        "id": "collects"
+        "text": "Only what you type into the contact form: your name, your phone number or username and, if you wish, your email and a message. The website does not store it. The site has no accounts, analytics or advertising tools, and it does not set cookies."
       },
       {
         "heading": "Hosting",
@@ -173,8 +172,7 @@
       },
       {
         "heading": "When you contact me",
-        "text": "If you write to me on WhatsApp, Telegram, Instagram or by email, I receive what you send, such as your name, your message and any plans or photos. I use it only to reply to you and to work on your project, and I do not sell it or share it with anyone else. These services have their own privacy policies.",
-        "id": "contact"
+        "text": "What you send through the form is passed to me by email (using the Resend service) and to my Telegram. If you write to me on WhatsApp, Telegram, Instagram or by email, I receive what you send. I use all of it only to reply to you and to work on your project, and I do not sell it. These services have their own privacy policies."
       },
       {
         "heading": "Links to other websites",
@@ -192,11 +190,7 @@
         "heading": "Contact",
         "text": "For any question about this policy, write to me using the contacts at the bottom of the page."
       }
-    ],
-    "form": {
-      "collects": "Only what you type into the contact form: your name, your phone number or username and, if you wish, your email and a message. The website does not store it. The site has no accounts, analytics or advertising tools, and it does not set cookies.",
-      "contact": "What you send through the form is passed to me by email (using the Resend service) and to my Telegram. If you write to me on WhatsApp, Telegram, Instagram or by email, I receive what you send. I use all of it only to reply to you and to work on your project, and I do not sell it. These services have their own privacy policies."
-    }
+    ]
   },
   "form": {
     "fields": {

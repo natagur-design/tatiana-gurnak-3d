@@ -82,8 +82,8 @@ links point to `http://localhost:3000`.
 
 ## Contact form
 
-The form is shown on the published site only when it has somewhere to send to. Nothing is
-stored. The keys are secrets: keep them in `.env.local` and in the hosting settings, never in
+Until the keys below are set, the form cannot send: a visitor is told so and asked to write
+through the contact icons. Nothing is stored. The keys are secrets: keep them in `.env.local` and in the hosting settings, never in
 the repository (the names are listed in `.env.example`).
 
 **Telegram**

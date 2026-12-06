@@ -41,7 +41,7 @@
   gap: 14px;
 }
 
-/* With the form. */
+/* The invitation and, beside or below it, the form. */
 .main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -186,7 +186,7 @@
   }
 }
 
-/* Wide screens, with the form: two columns. The heading is smaller here and,
+/* Wide screens: two columns. The heading is smaller here and,
    in Russian and Ukrainian, takes two lines. */
 @media (min-width: 901px) {
   .main {
