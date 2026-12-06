@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import BrandLink from "./BrandLink";
 import LanguageSwitcher from "./LanguageSwitcher";
 import MobileMenu from "./MobileMenu";
 import styles from "./Header.module.css";
@@ -28,9 +28,7 @@ export default async function Header({ solid = false, base = "" }: Props) {
         <a href={`${base}#contact`}>{nav("contact")}</a>
       </nav>
 
-      <Link href="/" className={styles.brand}>
-        {brand("name")}
-      </Link>
+      <BrandLink className={styles.brand}>{brand("name")}</BrandLink>
 
       <div className={styles.right}>
         <LanguageSwitcher className={styles.lang} />

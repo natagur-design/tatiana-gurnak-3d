@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import BrandLink from "@/components/BrandLink";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import styles from "./privacy.module.css";
 
@@ -29,9 +29,7 @@ export default async function PrivacyPage({ params }: Props) {
     <>
       <Header solid base={`/${locale}`} />
       <main className={styles.page}>
-        <Link href="/" className={`tiny ${styles.back}`}>
-          ← {t("back")}
-        </Link>
+        <BrandLink className={`tiny ${styles.back}`}>← {t("back")}</BrandLink>
         <h1 className={styles.title}>{t("title")}</h1>
         <p className={styles.updated}>{t("updated")}</p>
 
