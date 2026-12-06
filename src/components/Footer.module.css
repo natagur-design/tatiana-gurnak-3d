@@ -5,6 +5,11 @@
   overflow: hidden;
 }
 
+/* Room under the small print, so the floating button never covers it. */
+.withTop {
+  padding-bottom: 88px;
+}
+
 .heading {
   font-family: var(--font-serif);
   font-size: clamp(4rem, 17vw, 17rem);
@@ -34,6 +39,19 @@
 .icons {
   display: flex;
   gap: 14px;
+}
+
+/* With the form. */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+}
+
+.main .contact {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
 }
 
 .icon {
@@ -165,5 +183,32 @@
     font-size: 10vw;
     max-width: 5.8em;
     letter-spacing: -0.03em;
+  }
+}
+
+/* Wide screens, with the form: two columns. The heading is smaller here and,
+   in Russian and Ukrainian, takes two lines. */
+@media (min-width: 901px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, min(30.5vw, 560px));
+    align-items: start;
+    column-gap: clamp(40px, 6.7vw, 96px);
+  }
+
+  .main .contact {
+    margin-top: clamp(36px, 4.4vw, 64px);
+  }
+
+  .main .heading {
+    font-size: min(11vw, 15rem);
+  }
+
+  :global(:lang(ru)) .main .heading,
+  :global(:lang(uk)) .main .heading {
+    max-width: 6em;
+    font-size: min(7.6vw, 10.5rem);
+    letter-spacing: -0.03em;
+    word-spacing: normal;
+    white-space: normal;
   }
 }

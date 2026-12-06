@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import About from "@/components/About";
+import BackToTop from "@/components/BackToTop";
 import Banner from "@/components/Banner";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -31,7 +32,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <Services />
         <About />
       </main>
-      <Footer />
+      <Footer floatingTop />
+      <BackToTop />
       <PageMotion />
     </>
   );

@@ -154,7 +154,12 @@ export default function GalleryDialog({ project, next, onNext, onClose }: Props)
             key={image.src}
             className={styles.slide}
             data-in="slide"
-            style={{ aspectRatio: `${image.width} / ${image.height}` }}
+            style={
+              {
+                aspectRatio: `${image.width} / ${image.height}`,
+                "--ratio": image.width / image.height,
+              } as React.CSSProperties
+            }
           >
             <button
               type="button"

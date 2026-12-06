@@ -2,8 +2,9 @@
 
 Portfolio website for Tatiana Gurnak, a 3D visualizer of interiors and exteriors.
 A single scrolling page: scroll-driven hero and banner video, a portfolio of projects
-with galleries, services, about, and contacts. It is static: no backend, no database,
-no forms, no analytics, no cookies.
+with galleries, services, about, and contacts with a request form. The pages are static;
+the only server code sends the form on to email and Telegram. No database, no analytics,
+no cookies.
 
 ## Stack
 
@@ -45,6 +46,9 @@ src/components/           Header, Hero, Projects, Banner, Services, About, Foote
 src/config/contacts.ts    contact links (WhatsApp, Instagram, Telegram, email) and site URL
 src/data/projects.ts      the list of projects and their photos
 src/i18n/                 routing and request configuration for next-intl
+src/app/actions.ts        receives the contact form on the server
+src/lib/contactForm.ts    the form's fields and checks, shared by browser and server
+src/lib/server/           sending to Telegram and email, and the rate limit
 src/lib/frames.ts         plays a frame sequence on a canvas, driven by scroll
 ```
 
@@ -74,7 +78,36 @@ src/lib/frames.ts         plays a frame sequence on a canvas, driven by scroll
 `NEXT_PUBLIC_SITE_URL` is the public address of the site, for example
 `https://example.com`. It is used for canonical links, `hreflang`, Open Graph, `sitemap.xml`
 and `robots.txt`. Set it in the hosting settings before the production build. Without it the
-links point to `http://localhost:3000`. There are no secrets in this project.
+links point to `http://localhost:3000`.
+
+## Contact form
+
+The form is shown on the published site only when it has somewhere to send to. Nothing is
+stored. The keys are secrets: keep them in `.env.local` and in the hosting settings, never in
+the repository (the names are listed in `.env.example`).
+
+**Telegram**
+
+1. In Telegram, open `@BotFather`, send `/newbot` and follow the steps. It gives a token:
+   `TELEGRAM_BOT_TOKEN`.
+2. From the account that should receive the requests, open the new bot and press **Start**
+   (a bot cannot write first).
+3. Open `https://api.telegram.org/bot<token>/getUpdates` in a browser and copy the number in
+   `"chat":{"id":...}`: `TELEGRAM_CHAT_ID`.
+
+**Email**
+
+1. Sign up at [resend.com](https://resend.com) with the address that should receive the
+   requests (the one in `src/config/contacts.ts`). Without an own domain Resend delivers only
+   to that address.
+2. Create an API key with sending access: `RESEND_API_KEY`.
+
+**Netlify:** Project configuration, Environment variables, add the values, then deploy again
+(Deploys, Trigger deploy).
+
+Spam is held back by a hidden "honeypot" field and a limit of 5 messages per visitor in 10
+minutes. The limit lives in memory, so on serverless hosting it slows abuse down rather than
+ruling it out.
 
 ## Deployment
 

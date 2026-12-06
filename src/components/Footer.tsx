@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { contacts } from "@/config/contacts";
+import ContactForm from "./ContactForm";
 import { Link } from "@/i18n/navigation";
+import { contactFormEnabled } from "@/lib/server/notify";
 import styles from "./Footer.module.css";
 
 // Thin-line icons, 24 x 24, drawn with the current text colour.
@@ -37,11 +39,14 @@ const ICONS = {
 type Props = {
   /** Prefix for the section links when the footer sits on another page. */
   base?: string;
+  /** The page has the floating "back to top" button (see BackToTop). */
+  floatingTop?: boolean;
 };
 
-export default async function Footer({ base = "" }: Props) {
+export default async function Footer({ base = "", floatingTop = false }: Props) {
   const t = await getTranslations("footer");
   const nav = await getTranslations("nav");
+  const withForm = contactFormEnabled();
 
   const links = [
     { key: "whatsapp", href: contacts.whatsapp, label: t("whatsapp") },
@@ -63,55 +68,63 @@ export default async function Footer({ base = "" }: Props) {
   }[];
 
   return (
-    <footer id="contact" className={styles.footer}>
-      <h2 className={styles.heading} data-reveal="left">
-        {t("heading")}
-      </h2>
+    <footer id="contact" className={`${styles.footer} ${floatingTop ? styles.withTop : ""}`}>
+      {/* With the form: heading, invitation and icons on the left, the fields
+          in one column on the right. */}
+      <div className={withForm ? styles.main : undefined}>
+        <div>
+          <h2 className={styles.heading} data-reveal="left">
+            {t("heading")}
+          </h2>
 
-      <div className={styles.contact}>
-        <p className={styles.intro} data-reveal="up">
-          {t("intro")}
-        </p>
+          <div className={styles.contact}>
+            <p className={styles.intro} data-reveal="up">
+              {t("intro")}
+            </p>
 
-        <ul className={styles.icons} data-reveal="up">
-          {links.map((link) => {
-            const icon = (
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                {ICONS[link.key]}
-              </svg>
-            );
-            return (
-              <li key={link.key}>
-                {link.href ? (
-                  // Every contact, the email too, opens in a new tab.
-                  <a
-                    href={link.href}
-                    className={styles.icon}
-                    aria-label={link.label}
-                    title={link.label}
-                    target="_blank"
-                    rel="noopener noreferrer"
+            <ul className={styles.icons} data-reveal="up">
+              {links.map((link) => {
+                const icon = (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
                   >
-                    {icon}
-                  </a>
-                ) : (
-                  // No address yet: shown, but not a link.
-                  <span className={`${styles.icon} ${styles.idle}`} title={link.label}>
-                    {icon}
-                  </span>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+                    {ICONS[link.key]}
+                  </svg>
+                );
+                return (
+                  <li key={link.key}>
+                    {link.href ? (
+                      // Every contact, the email too, opens in a new tab.
+                      <a
+                        href={link.href}
+                        className={styles.icon}
+                        aria-label={link.label}
+                        title={link.label}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {icon}
+                      </a>
+                    ) : (
+                      // No address yet: shown, but not a link.
+                      <span className={`${styles.icon} ${styles.idle}`} title={link.label}>
+                        {icon}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+
+        {withForm ? <ContactForm /> : null}
       </div>
 
       <div className={styles.bottom}>
@@ -121,9 +134,11 @@ export default async function Footer({ base = "" }: Props) {
           <a href={`${base}#about`}>{nav("about")}</a>
         </nav>
 
-        <a href="#" className={`tiny ${styles.top}`}>
-          {t("top")} ↑
-        </a>
+        {floatingTop ? null : (
+          <a href="#" className={`tiny ${styles.top}`}>
+            {t("top")} ↑
+          </a>
+        )}
 
         <p className={styles.legal}>
           <Link href="/privacy">{t("privacy")}</Link>

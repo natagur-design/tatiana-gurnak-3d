@@ -1,0 +1,59 @@
+/* Dark with a light rim, so it reads on the white sections, on photographs and
+   on the dark footer alike. */
+.button {
+  position: fixed;
+  right: clamp(14px, 2vw, 28px);
+  bottom: clamp(14px, 2vw, 28px);
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.125rem;
+  text-decoration: none;
+  /* Hidden: not clickable and skipped by the Tab key. */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    visibility 0s 0.35s;
+}
+
+.button[data-shown="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: #fff;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.button:focus-visible {
+  outline-color: var(--ink);
+  box-shadow: 0 0 0 6px #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button[data-shown="true"] {
+    transform: none;
+    transition: none;
+  }
+}

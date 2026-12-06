@@ -155,7 +155,7 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "updated": "Last updated: 23 November 2026",
+    "updated": "Last updated: 6 December 2026",
     "back": "Back to home",
     "sections": [
       {
@@ -164,7 +164,8 @@
       },
       {
         "heading": "What this website collects",
-        "text": "Nothing. The website has no contact forms, accounts, analytics or advertising tools, and it does not set cookies. I do not collect or store personal data about visitors."
+        "text": "Nothing. The website has no contact forms, accounts, analytics or advertising tools, and it does not set cookies. I do not collect or store personal data about visitors.",
+        "id": "collects"
       },
       {
         "heading": "Hosting",
@@ -172,11 +173,12 @@
       },
       {
         "heading": "When you contact me",
-        "text": "If you write to me on WhatsApp, Instagram or by email, I receive what you send, such as your name, your message and any plans or photos. I use it only to reply to you and to work on your project, and I do not sell it or share it with anyone else. These services have their own privacy policies."
+        "text": "If you write to me on WhatsApp, Telegram, Instagram or by email, I receive what you send, such as your name, your message and any plans or photos. I use it only to reply to you and to work on your project, and I do not sell it or share it with anyone else. These services have their own privacy policies.",
+        "id": "contact"
       },
       {
         "heading": "Links to other websites",
-        "text": "The site links to WhatsApp and Instagram. I am not responsible for how those services handle your data."
+        "text": "The site links to WhatsApp, Telegram and Instagram. I am not responsible for how those services handle your data."
       },
       {
         "heading": "Your rights",
@@ -190,6 +192,33 @@
         "heading": "Contact",
         "text": "For any question about this policy, write to me using the contacts at the bottom of the page."
       }
-    ]
+    ],
+    "form": {
+      "collects": "Only what you type into the contact form: your name, your phone number or username and, if you wish, your email and a message. The website does not store it. The site has no accounts, analytics or advertising tools, and it does not set cookies.",
+      "contact": "What you send through the form is passed to me by email (using the Resend service) and to my Telegram. If you write to me on WhatsApp, Telegram, Instagram or by email, I receive what you send. I use all of it only to reply to you and to work on your project, and I do not sell it. These services have their own privacy policies."
+    }
+  },
+  "form": {
+    "fields": {
+      "name": "Name",
+      "reach": "Phone or messenger username",
+      "email": "Email",
+      "message": "Message"
+    },
+    "optional": "optional",
+    "reachExample": "+380 67 123 45 67 or @username",
+    "send": "Send",
+    "sending": "Sending…",
+    "sent": "Thank you! Your message has been sent. I will get back to you soon.",
+    "busy": "Too many attempts. Please try again in a few minutes.",
+    "failed": "The message could not be sent. Please try again, or write to me using the icons.",
+    "note": "I use these details only to reply to you.",
+    "privacy": "Privacy policy",
+    "errors": {
+      "required": "Please fill in this field.",
+      "long": "This text is too long.",
+      "reach": "Enter a phone number, or a username that starts with @.",
+      "email": "Check the email address."
+    }
   }
 }

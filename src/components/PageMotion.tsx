@@ -10,6 +10,8 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 // screens (Hero, Banner):
 //  1. the header turns from white-on-photo to a transparent frosted bar once
 //     the first section has been reached;
+//     the round "back to top" button appears at Projects and leaves again on
+//     the way back up into the first screen;
 //  2. blocks arrive when they come into view, and again every time they
 //     come back (scrolling up or down). Elements opt in with data-reveal:
 //       left | right  heading slides in from the edge
@@ -29,6 +31,17 @@ export default function PageMotion() {
         start: "top bottom",
         onEnter: () => (header.dataset.solid = "true"),
         onLeaveBack: () => (header.dataset.solid = "false"),
+      });
+    }
+
+    // ---- Back to top: from Projects on, never over the first screen ----
+    const toTop = document.querySelector<HTMLElement>("[data-to-top]");
+    if (toTop && projects) {
+      ScrollTrigger.create({
+        trigger: projects,
+        start: "top 55%",
+        onEnter: () => (toTop.dataset.shown = "true"),
+        onLeaveBack: () => (toTop.dataset.shown = "false"),
       });
     }
 

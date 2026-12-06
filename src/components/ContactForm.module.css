@@ -1,0 +1,113 @@
+/* On the dark footer: one column of thin underlined fields, like the rest of
+   the site's fine lines. */
+.form {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+  width: 100%;
+  max-width: 560px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.optional {
+  color: rgb(255 255 255 / 0.55);
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  padding: 10px 0 8px;
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  /* 16px or more, or iPhones zoom the page when a field is tapped. */
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.input::placeholder {
+  color: rgb(255 255 255 / 0.4);
+}
+
+.input:focus {
+  border-bottom-color: #fff;
+}
+
+.input:focus-visible {
+  outline: none;
+  box-shadow: 0 1px 0 #fff;
+}
+
+.input[aria-invalid="true"] {
+  border-bottom-color: #ffb4a2;
+}
+
+.error,
+.success {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.error {
+  margin-top: 6px;
+  color: #ffb4a2;
+}
+
+.success {
+  color: #fff;
+}
+
+.form > p:empty {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+/* The shared outline button, a little roomier. */
+.form .send {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 15px 34px;
+}
+
+.send:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.note {
+  flex: 1 1 220px;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.note a {
+  text-underline-offset: 3px;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

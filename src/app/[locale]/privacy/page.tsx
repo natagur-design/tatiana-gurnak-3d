@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { contactFormEnabled } from "@/lib/server/notify";
 import styles from "./privacy.module.css";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -23,7 +24,13 @@ export default async function PrivacyPage({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations("privacy");
-  const sections = t.raw("sections") as { heading: string; text: string }[];
+  // Two paragraphs read differently once the contact form is on.
+  const withForm = contactFormEnabled();
+  const sections = (
+    t.raw("sections") as { id?: "collects" | "contact"; heading: string; text: string }[]
+  ).map((section) =>
+    withForm && section.id ? { ...section, text: t(`form.${section.id}`) } : section,
+  );
 
   return (
     <>
