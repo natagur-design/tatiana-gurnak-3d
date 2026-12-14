@@ -39,7 +39,7 @@ export function nextSizes(photo: Photo) {
   return `${LOW} min(92vw, calc(100vh * ${wide})), ${DESK} min(66vw, calc(${TALL} * ${wide})), (max-width: 700px) ${phone}vw, min(90vw, calc(${SLIDE} * ${wide}))`;
 }
 
-/** The full-screen viewer shows the whole photo. */
-export function viewerSizes(photo: Photo) {
-  return `min(100vw, calc(100vh * ${shape(photo).toFixed(3)}))`;
+/** The full-screen viewer shows the whole photo, or fills the window's width. */
+export function viewerSizes(photo: Photo, fill: boolean) {
+  return fill ? "100vw" : `min(100vw, calc(100vh * ${shape(photo).toFixed(3)}))`;
 }

@@ -231,6 +231,15 @@
   object-fit: contain;
 }
 
+/* The photo itself is a button on a computer (see below); elsewhere it only
+   fills its frame. */
+.dialog .viewerFrame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
 .viewerArrows {
   display: flex;
   justify-content: flex-end;
@@ -447,5 +456,79 @@
     grid-column: 2;
     grid-row: 3;
     padding-left: var(--gap);
+  }
+}
+
+/* Looking at one photo on a computer: it gets the whole window, edge to edge,
+   and the counter and buttons lie on top. A click on it fills the whole width
+   of the window (the rest is scrolled to), another click shows all of it. */
+@media (min-width: 701px) and (min-height: 501px) {
+  .viewer {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .viewerImage {
+    grid-area: 1 / 1;
+    margin: 0;
+  }
+
+  .dialog .viewerFrame {
+    cursor: zoom-in;
+    pointer-events: auto;
+  }
+
+  /* The ring would be cut off at the window's edge. */
+  .dialog .viewerFrame:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .viewerImage[data-fill="true"] {
+    overflow: auto;
+    scrollbar-width: none;
+  }
+
+  .viewerImage[data-fill="true"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* At least the window's width and height, at the photo's own shape. */
+  .dialog .viewerImage[data-fill="true"] .viewerFrame {
+    position: relative;
+    inset: auto;
+    width: max(100vw, calc(100dvh * var(--ratio)));
+    aspect-ratio: var(--ratio);
+    cursor: zoom-out;
+  }
+
+  .viewerBar {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    left: 0;
+    padding: 16px;
+    pointer-events: none;
+  }
+
+  /* The arrows sit at the two sides, half way down. */
+  .viewerArrows {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    right: 0;
+    left: 0;
+    justify-content: space-between;
+    padding: 0 16px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  /* Each button and the counter on a small white plate, readable over a photo. */
+  .viewerBar > *,
+  .dialog .viewerArrows > button {
+    padding: 10px 14px;
+    background: rgb(255 255 255 / 0.82);
+    pointer-events: auto;
   }
 }

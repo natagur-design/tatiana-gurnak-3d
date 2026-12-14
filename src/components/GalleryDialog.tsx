@@ -36,6 +36,10 @@ export default function GalleryDialog({ project, next, onNext, onClose }: Props)
   const { bar, update, step, rowProps, lineProps } = useRowScroll(track);
   // Index of the photo shown at full size, or null.
   const [zoom, setZoom] = useState<number | null>(null);
+  // On a computer a second click lets the photo fill the whole width of the
+  // window; the rest of it is then scrolled to.
+  const [fill, setFill] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
   const touchX = useRef(0);
   const title = tp(`items.${project.id}.title`);
   const total = project.images.length;
@@ -95,8 +99,22 @@ export default function GalleryDialog({ project, next, onNext, onClose }: Props)
     { scope: dialog, dependencies: [project.id] },
   );
 
-  const shift = (direction: 1 | -1) =>
-    setZoom((current) => (current === null ? null : (current + direction + total) % total));
+  // Start a filled photo from its middle rather than from its top edge.
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    el.scrollTop = (el.scrollHeight - el.clientHeight) / 2;
+    el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
+  }, [fill, zoom]);
+
+  const open = (index: number | null) => {
+    setFill(false);
+    setZoom(index);
+  };
+
+  const shift = (direction: 1 | -1) => {
+    if (zoom !== null) open((zoom + direction + total) % total);
+  };
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     const arrow = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
@@ -109,7 +127,7 @@ export default function GalleryDialog({ project, next, onNext, onClose }: Props)
   const onCancel = (event: React.SyntheticEvent) => {
     if (zoom !== null) {
       event.preventDefault();
-      setZoom(null);
+      open(null);
     }
   };
 
@@ -164,7 +182,7 @@ export default function GalleryDialog({ project, next, onNext, onClose }: Props)
             <button
               type="button"
               className={styles.photo}
-              onClick={() => setZoom(i)}
+              onClick={() => open(i)}
               aria-label={`${t("enlarge")}: ${title}, ${t("counter", { current: i + 1, total })}`}
             >
               <Image
@@ -225,6 +243,9 @@ export default function GalleryDialog({ project, next, onNext, onClose }: Props)
           aria-label={t("counter", { current: zoom + 1, total })}
           onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
           onTouchEnd={(e) => {
+            // A sideways drag over a filled photo moves the photo, not the set.
+            const el = frame.current;
+            if (el && el.scrollWidth > el.clientWidth) return;
             const dx = e.changedTouches[0].clientX - touchX.current;
             if (Math.abs(dx) > 50) shift(dx < 0 ? 1 : -1);
           }}
@@ -233,22 +254,44 @@ export default function GalleryDialog({ project, next, onNext, onClose }: Props)
             <span aria-live="polite">
               {zoom + 1} / {total}
             </span>
-            <button type="button" onClick={() => setZoom(null)}>
+            <button type="button" onClick={() => open(null)}>
               {t("close")} ×
             </button>
           </div>
 
-          <div className={styles.viewerImage}>
-            <Image
-              key={zoom}
-              src={project.images[zoom].src}
-              alt={`${title}, ${t("counter", { current: zoom + 1, total })}`}
-              fill
-              sizes={viewerSizes(project.images[zoom])}
-              quality={90}
-              className={styles.viewerPhoto}
-              priority
-            />
+          <div
+            ref={frame}
+            className={styles.viewerImage}
+            data-fill={fill}
+            style={
+              {
+                "--ratio": project.images[zoom].width / project.images[zoom].height,
+              } as React.CSSProperties
+            }
+          >
+            <button
+              type="button"
+              className={styles.viewerFrame}
+              onClick={(e) => {
+                setFill((current) => !current);
+                // After a mouse click the arrow keys must not draw a focus
+                // ring around the whole window.
+                if (e.detail > 0) dialog.current?.focus({ preventScroll: true });
+              }}
+              aria-pressed={fill}
+              aria-label={t("fill")}
+            >
+              <Image
+                key={zoom}
+                src={project.images[zoom].src}
+                alt={`${title}, ${t("counter", { current: zoom + 1, total })}`}
+                fill
+                sizes={viewerSizes(project.images[zoom], fill)}
+                quality={90}
+                className={styles.viewerPhoto}
+                priority
+              />
+            </button>
           </div>
 
           {total > 1 ? (

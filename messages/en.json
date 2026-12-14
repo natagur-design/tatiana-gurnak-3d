@@ -35,10 +35,20 @@
         "kind": "Interior, living room",
         "description": "A refined living space where elegance, comfort, and contemporary design come together in perfect harmony.\n\nSoft neutral tones, sculptural furniture, elegant wall moldings, and warm golden lighting create a sophisticated and inviting atmosphere. Marble flooring, rich textures, and carefully selected decorative details add a touch of timeless luxury.\n\nAn open-plan living and dining area designed for relaxation, comfort, and modern living."
       },
+      "dining": {
+        "title": "Elegant Kitchen & Dining Room",
+        "kind": "Interior, kitchen and dining room",
+        "description": "A sophisticated kitchen and dining space where expressive colors, elegant materials, and carefully selected details create a unique and inviting interior.\n\nRich blue walls, warm wood textures, marble surfaces, and illuminated glass display cabinets add depth and character to the space. A sculptural dining table, comfortable upholstered chairs, and original pendant lights bring style and individuality to the interior.\n\nA stylish space designed for shared meals, cooking, and enjoying special moments with loved ones."
+      },
       "openplan": {
         "title": "Modern Open-Concept Living & Kitchen Design",
         "kind": "Interior, open plan",
         "description": "A clean and elegant interior designed with a balance of modern minimalism and luxury comfort. This open-concept living space combines a sophisticated kitchen, cozy lounge area, and panoramic city views to create a calm yet premium atmosphere.\n\nSoft neutral tones, warm lighting, marble textures, and contemporary furniture details bring harmony to every corner of the space."
+      },
+      "countryside": {
+        "title": "Modern Countryside Living",
+        "kind": "Exterior, country house",
+        "description": "A peaceful escape surrounded by nature.\n\nThis modern country home combines clean architectural lines, dark exterior finishes, and warm natural wood details. A spacious outdoor deck and a separate sauna house with a private spa area make this property a perfect place to unwind and enjoy the tranquility of the countryside."
       },
       "living": {
         "title": "Modern Luxury Living Room Design",
@@ -79,11 +89,6 @@
         "title": "Home Office",
         "kind": "Interior, office",
         "description": "A refined home office with textured geometric wall panels, brass accents, a sleek glass partition, and a cozy lounge sofa. Thoughtful storage, an ergonomic desk setup, and calm lighting come together for focused work and everyday comfort."
-      },
-      "study": {
-        "title": "Modern Living & Study Space",
-        "kind": "Interior, living room and study",
-        "description": "A multifunctional interior designed for work, relaxation, and everyday living.\n\nA comfortable lounge area, functional workspace, custom storage, and warm lighting come together in one modern space."
       }
     }
   },
@@ -151,7 +156,8 @@
     "counter": "Image {current} of {total}",
     "back": "Projects",
     "nextProject": "Next project",
-    "enlarge": "Open full size"
+    "enlarge": "Open full size",
+    "fill": "Fill the screen"
   },
   "privacy": {
     "title": "Privacy Policy",

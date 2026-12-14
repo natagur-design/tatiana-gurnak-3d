@@ -29,6 +29,16 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "dining",
+    images: [
+      img("dining-1", 3000, 2000),
+      img("dining-2", 2400, 3000),
+      img("dining-3", 3000, 2400),
+      img("dining-4", 3000, 2400),
+      img("dining-5", 3000, 2400),
+    ],
+  },
+  {
     id: "openplan",
     images: [
       img("openplan-1", 2500, 1875),
@@ -38,6 +48,18 @@ export const projects: Project[] = [
       img("openplan-5", 2500, 1875),
       img("openplan-6", 2500, 1875),
       img("openplan-7", 2500, 1875),
+    ],
+  },
+  {
+    id: "countryside",
+    images: [
+      img("countryside-5", 3000, 1685),
+      img("countryside-1", 3000, 1685),
+      img("countryside-2", 3000, 1685),
+      img("countryside-3", 3000, 1685),
+      img("countryside-4", 3000, 1685),
+      img("countryside-6", 3000, 1685),
+      img("countryside-7", 3000, 1685),
     ],
   },
   {
@@ -125,18 +147,6 @@ export const projects: Project[] = [
       img("office-3", 2500, 2890),
       img("office-4", 2400, 3000),
       img("office-5", 2000, 2500),
-    ],
-  },
-  {
-    id: "study",
-    images: [
-      img("study-1", 2500, 2500),
-      img("study-2", 2500, 2500),
-      img("study-3", 2500, 2500),
-      img("study-4", 2500, 2500),
-      img("study-5", 2500, 2500),
-      img("study-6", 2500, 2500),
-      img("study-7", 2500, 2500),
     ],
   },
 ];
